@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es-NI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Cargo</title>
+<meta name="description" content="Trade Cargo: envíos aéreos y marítimos de Estados Unidos y China a Nicaragua. Compramos por vos, comprá sin tarjeta.">
+<link rel="icon" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, cercano, nicaragüense; una empresa de carga seria y amable
+   IDEA: la guía de envío / etiqueta de carga — códigos, rutas, sellos
+   PICTURE: escena de ruta: avión y barco sobre arcos punteados que terminan en Nicaragua
+   COLOUR and TYPE: azul marino #0D2F5A dominante, blanco, naranja #FE5603 para acción; Montserrat como el logo
+   LAYOUT: banda azul de portada, calculadora con resultado grande */
+:root{color-scheme:light dark;
+--navy:#0D2F5A;--orange:#FE5603;--orange-ink:#D94600;
+--bg:light-dark(#ffffff,#0a1a30);--soft:light-dark(#f3f5f8,#0f2440);--card:light-dark(#ffffff,#132b4b);
+--ink:light-dark(#12233a,#eef2f7);--muted:light-dark(#53627a,#a9b6c8);--line:light-dark(#dfe4ec,#24406a);
+--title:light-dark(#0D2F5A,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{color:var(--title);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+.lead{color:var(--muted);max-width:62ch;margin:12px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-o{background:var(--orange);color:#fff}.btn-o:hover{background:var(--orange-ink)}
+.btn-w{border-color:#ffffff88;color:#fff;background:transparent}.btn-w:hover{border-color:#fff}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:light-dark(#ffffffee,#0a1a30ee);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1300px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{height:40px;width:auto}
+.wm{font-weight:600;letter-spacing:.22em;font-size:14px;white-space:nowrap}
+.wm b{font-weight:600;color:var(--title)}.wm i{font-style:normal;color:var(--orange)}
+.links{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:14px}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--orange)}
+.nav .btn{min-height:42px;padding:0 16px;font-size:14px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:980px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.links.open{display:flex}.links a{padding:12px 0;font-size:16px}.menu-btn{display:block}.nav>.btn{display:none}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(34px,4.6vw,54px);font-weight:800;line-height:1.05}
+.hero p{color:#c9d5e6;font-size:18px;max-width:46ch;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.scene{width:100%;height:auto;display:block}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;padding:22px 0 26px;margin-top:28px;border-top:1px solid #ffffff22;font-weight:600;font-size:15px;color:#fff}
+.trust span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:middle}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.scene{max-width:520px;margin:0 auto}}
+.plane{animation:fly 6s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(6px,-6px)}}
+@media(prefers-reduced-motion:reduce){.plane{animation:none}html{scroll-behavior:auto}}
+
+/* tracking label */
+.track{background:var(--soft)}
+.label{background:var(--card);border:2px solid var(--navy);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px #0D2F5A66}
+:root[data-theme=dark] .label{border-color:#3a6aa8}
+.label-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:14px 22px;font-weight:700;flex-wrap:wrap}
+.label-top small{font-weight:500;color:#c9d5e6}
+.label-body{padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:820px){.label-body{grid-template-columns:1fr}}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select{width:100%;min-height:48px;font:500 16px Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+input:focus,select:focus{border-color:var(--orange);outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>input{flex:1 1 200px}
+.notice{margin-top:16px;padding:14px 16px;border-radius:12px;background:light-dark(#fff3ec,#3a2312);border:1px solid light-dark(#ffd2bb,#7a3a17);font-size:15px}
+.notice[hidden]{display:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:14px;font-weight:600;font-size:15px}
+.steps li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--navy);background:var(--card);margin-top:4px;position:relative;z-index:1}
+:root[data-theme=dark] .steps li::before{border-color:#7fa6da}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6px;top:18px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{border-color:var(--orange);background:var(--orange)}
+.steps small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.svc svg{width:44px;height:44px;margin-bottom:14px}
+.svc p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--orange-ink);background:light-dark(#fff1e9,#3a2312);padding:4px 10px;border-radius:999px}
+:root[data-theme=dark] .tag{color:#ff9a66}
+
+/* how */
+.how{background:var(--navy);color:#fff}
+.how h2{color:#fff}.how .lead{color:#c9d5e6}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+.flow div{counter-increment:s;background:#ffffff0d;border:1px solid #ffffff26;border-radius:16px;padding:22px}
+.flow div::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin-bottom:14px}
+.flow h3{color:#fff}.flow p{margin:8px 0 0;color:#c9d5e6;font-size:15px}
+
+/* rates */
+.table-card{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:14px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.p{font-weight:700;color:var(--title);white-space:nowrap}
+td .alt{display:block;font-weight:600;color:var(--orange-ink);font-size:14px}
+:root[data-theme=dark] td .alt{color:#ff9a66}
+.mode{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.fine{color:var(--muted);font-size:14px;margin:14px 0 0}
+
+/* calculator */
+.calc{background:var(--soft)}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;margin-top:32px;align-items:start}
+@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px);display:grid;gap:18px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--soft);padding:5px;border-radius:14px}
+.seg button{min-height:44px;border:0;border-radius:10px;background:transparent;font:600 15px Montserrat,sans-serif;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
+.boxes{display:grid;gap:10px}
+.box{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 44px;gap:8px;align-items:end}
+.box label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.box button,.add{min-height:48px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;color:var(--ink);font:600 15px Montserrat,sans-serif}
+.add{justify-self:start;padding:0 16px}
+@media(max-width:520px){.box{grid-template-columns:repeat(2,minmax(0,1fr))}.box>button{grid-column:span 2}}
+.result{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(22px,3vw,32px);position:sticky;top:90px}
+.result .k{color:#c9d5e6;font-size:14px;font-weight:600}
+.big{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1;margin:8px 0 6px;white-space:nowrap}
+.nio{color:#c9d5e6;font-weight:600}
+.det{margin:22px 0;padding:16px 0 0;border-top:1px solid #ffffff26;display:grid;gap:8px;font-size:15px}
+.det div{display:flex;justify-content:space-between;gap:12px}.det b{white-space:nowrap}
+.result .btn{width:100%}
+.result small{display:block;color:#c9d5e6;font-size:13px;margin-top:14px}
+
+/* places + faq */
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+@media(max-width:760px){.places{grid-template-columns:1fr}}
+.place{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card)}
+.place .pin{width:36px;height:36px;margin-bottom:10px}
+.place p{margin:6px 0 14px;color:var(--muted);font-size:15px}
+.place a{font-weight:700;color:var(--orange-ink);text-decoration:none}
+:root[data-theme=dark] .place a{color:#ff9a66}
+.main-tag{font-size:12px;font-weight:700;background:var(--navy);color:#fff;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.faq{background:var(--soft)}
+.faq-list{margin-top:28px;display:grid;gap:12px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;color:var(--title);padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--muted)}
+
+footer{background:var(--navy);color:#c9d5e6;padding:48px max(5vw,16px) 28px}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+.foot img{height:84px;width:auto}
+.foot h3{color:#fff;font-size:15px;margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot a{text-decoration:none}.foot a:hover{color:#fff}
+.social{display:flex;gap:10px;margin-top:16px}.social:empty{display:none}.social a{width:44px;height:44px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;color:#fff}.social a:hover{background:var(--orange)}.social svg{width:20px;height:20px}
+.legal{border-top:1px solid #ffffff22;margin-top:32px;padding-top:18px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px #0008}
+.wa-float svg{width:30px;height:30px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--muted);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio" aria-label="Trade Cargo, inicio"><img src="mark.png" alt=""><span class="wm"><b>TRADE</b> <i>CARGO</i></span></a>
+    <div class="links" id="links">
+      <a href="#servicios">Servicios</a><a href="#como-funciona">Cómo funciona</a><a href="#tarifas">Tarifas</a><a href="#calculadora">Calculadora</a><a href="#contacto">Contacto</a>
+    </div>
+    <a class="btn btn-o wa-link" href="#" data-msg="Hola Trade Cargo, quiero cotizar un envío.">Cotizá por WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Comprá en Estados Unidos y China. Nosotros lo traemos a Nicaragua.</h1>
+        <p>Envíos aéreos y marítimos, compras sin tarjeta y asesoría gratuita. Desde Rivas para toda Nicaragua.</p>
+        <div class="cta">
+          <a class="btn btn-o wa-link" href="#" data-msg="Hola Trade Cargo, quiero cotizar un envío.">Cotizá tu envío</a>
+          <a class="btn btn-w" href="#calculadora">Calculá tu envío</a>
+        </div>
+      </div>
+      <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="Avión y barco llevando paquetes hacia Nicaragua">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14406f"/><stop offset="1" stop-color="#0D2F5A"/></linearGradient>
+          <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3a"/><stop offset="1" stop-color="#e14a00"/></linearGradient>
+          <g id="pk"><rect width="46" height="38" rx="4" fill="url(#box)"/><rect x="19" width="8" height="38" fill="#ffffff55"/><rect width="46" height="6" rx="3" fill="#ffffff33"/></g>
+        </defs>
+        <circle cx="420" cy="170" r="140" fill="#ffffff08"/><circle cx="420" cy="170" r="80" fill="#ffffff08"/>
+        <path d="M40 120 C 180 20, 340 40, 470 230" fill="none" stroke="#ffffff55" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <path d="M20 300 C 160 260, 320 270, 470 250" fill="none" stroke="#FE5603aa" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <g class="plane" transform="translate(205 44) rotate(14)">
+          <ellipse cx="0" cy="0" rx="62" ry="12" fill="#ffffff"/>
+          <path d="M-8 -4 L-34 -46 L-18 -46 L22 -4 Z" fill="#dfe8f3"/>
+          <path d="M-8 4 L-26 34 L-12 34 L18 4 Z" fill="#c4d2e4"/>
+          <path d="M-56 -4 L-66 -26 L-56 -26 L-42 -6 Z" fill="#FE5603"/>
+          <circle cx="40" cy="-2" r="3" fill="#0D2F5A"/><circle cx="28" cy="-2" r="3" fill="#0D2F5A"/><circle cx="16" cy="-2" r="3" fill="#0D2F5A"/>
+        </g>
+        <rect x="0" y="318" width="560" height="82" fill="url(#sea)"/>
+        <path d="M0 322 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#ffffff33" stroke-width="2"/>
+        <g transform="translate(70 238)">
+          <use href="#pk" x="30" y="0"/><use href="#pk" x="80" y="0"/><use href="#pk" x="130" y="8"/><use href="#pk" x="55" y="-36"/><use href="#pk" x="105" y="-30"/>
+          <path d="M0 40 H230 L206 92 H22 Z" fill="#ffffff"/><path d="M0 40 H230 L226 50 H4 Z" fill="#FE5603"/>
+          <rect x="22" y="62" width="184" height="4" fill="#0D2F5A22"/>
+        </g>
+        <g transform="translate(450 150)">
+          <rect x="-50" y="60" width="100" height="108" rx="10" fill="#ffffff"/>
+          <rect x="-50" y="60" width="100" height="26" rx="10" fill="#FE5603"/>
+          <text x="0" y="78" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="700" fill="#fff">NICARAGUA</text>
+          <use href="#pk" x="-23" y="104"/>
+          <path d="M0 -10 C 26 -10 40 10 40 28 C 40 52 0 76 0 76 C 0 76 -40 52 -40 28 C -40 10 -26 -10 0 -10 Z" fill="#FE5603"/>
+          <circle cx="0" cy="27" r="14" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+    <div class="trust"><span>Compramos por vos</span><span>Comprá sin tarjeta</span><span>Consolidación de carga</span><span>Asesoría gratuita</span></div>
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2>Todo lo que necesitás para traer tus compras</h2>
+    <p class="lead">Te ayudamos desde que elegís el producto hasta que lo tenés en tus manos.</p>
+    <div class="grid3" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="band how" id="como-funciona">
+  <div class="wrap">
+    <h2>Así de fácil funciona</h2>
+    <p class="lead">Cuatro pasos y tu compra llega a Nicaragua.</p>
+    <div class="flow">
+      <div><h3>Contanos qué querés traer</h3><p>Mandanos por WhatsApp el enlace del producto o los datos de tu compra.</p></div>
+      <div><h3>Te cotizamos</h3><p>Te decimos el precio del producto y del envío, sin sorpresas.</p></div>
+      <div><h3>Compramos y enviamos</h3><p>Tu paquete viaja por aire o por mar, y te mantenemos al tanto por WhatsApp.</p></div>
+      <div><h3>Lo recibís</h3><p>Lo retirás en el punto más cercano o coordinamos la entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tarifas">
+  <div class="wrap">
+    <h2>Tarifas claras, por libra</h2>
+    <p class="lead">Elegí la ruta y la modalidad que mejor te funcione.</p>
+    <div class="table-card">
+      <table class="stack">
+        <thead><tr><th>Ruta</th><th>Modalidad</th><th>Precio</th><th>Tiempo estimado</th></tr></thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+    </div>
+    <p class="fine">Los tiempos se cuentan desde que tu producto llega a nuestro almacén y son estimados. Cobro mínimo de 1 lb por envío. Tarifas sujetas a cambio.</p>
+  </div>
+</section>
+
+<section class="band calc" id="calculadora">
+  <div class="wrap">
+    <h2>Calculá cuánto cuesta tu envío</h2>
+    <p class="lead">Elegí de dónde viene, cómo viaja y cuánto pesa. Te damos un estimado al instante.</p>
+    <div class="calc-grid">
+      <div class="panel">
+        <div><div class="field"><label>¿De dónde viene?</label></div>
+          <div class="seg" id="segOrigin"><button type="button" data-v="us" aria-pressed="true">Estados Unidos</button><button type="button" data-v="cn" aria-pressed="false">China</button></div></div>
+        <div><div class="field"><label>¿Cómo viaja?</label></div>
+          <div class="seg" id="segMode"><button type="button" data-v="air" aria-pressed="true">Aéreo</button><button type="button" data-v="sea" aria-pressed="false">Marítimo</button></div></div>
+        <div id="methodWrap" hidden><div class="field"><label>¿Cómo querés calcularlo?</label></div>
+          <div class="seg" id="segMethod"><button type="button" data-v="lb" aria-pressed="true">Por peso (libras)</button><button type="button" data-v="cbm" aria-pressed="false">Por volumen (CBM)</button></div></div>
+        <div id="weightWrap" class="field">
+          <label for="weight">Peso del paquete</label>
+          <div class="two"><input id="weight" type="number" inputmode="decimal" min="0" step="0.01" value="2.5"><select id="unit" aria-label="Unidad"><option value="lb">lb</option><option value="kg">kg</option></select></div>
+        </div>
+        <div id="volWrap" hidden>
+          <div class="field" style="margin-bottom:10px"><label>Medidas de tus cajas (en centímetros)</label></div>
+          <div class="boxes" id="boxes"></div>
+          <button type="button" class="add" id="addBox" style="margin-top:10px">+ Agregar otra caja</button>
+          <div class="field" style="margin-top:16px"><label for="cbmDirect">¿Ya sabés los CBM? Escribilos aquí</label><input id="cbmDirect" type="number" inputmode="decimal" min="0" step="0.001" placeholder="Ej.: 0.35"></div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="k">Total estimado</div>
+        <div class="big" id="rUsd">US$0.00</div>
+        <div class="nio" id="rNio">≈ C$0.00</div>
+        <div class="det">
+          <div><span id="rQtyLabel">Libras a cobrar</span><b id="rQty">0</b></div>
+          <div><span>Tarifa</span><b id="rRate">—</b></div>
+          <div><span>Tiempo estimado</span><b id="rTime">—</b></div>
+        </div>
+        <a class="btn btn-o wa-link" id="calcWa" href="#">Pedir cotización por WhatsApp</a>
+        <small id="rNote">Este es un estimado. El cobro final se hace con el peso real que registramos al recibir tu paquete.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contacto">
+  <div class="wrap">
+    <h2>Nuestros puntos de atención</h2>
+    <p class="lead">Retirá tu paquete o recibí asesoría en cualquiera de nuestros puntos.</p>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+
+<section class="band faq" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq-list" id="faq"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="logo-white.png" alt="Trade Cargo"><p style="margin:16px 0 0;color:#fff;font-weight:600">Trade Cargo — Compramos por vos.</p></div>
+      <div><h3>Servicios</h3><ul><li><a href="#servicios">Envíos desde Estados Unidos</a></li><li><a href="#servicios">Envíos desde China</a></li><li><a href="#servicios">Compra asistida</a></li><li><a href="#calculadora">Calculadora</a></li></ul></div>
+      <div><h3>Contacto</h3><ul><li><a class="wa-link" href="#" data-msg="Hola Trade Cargo, quiero información.">WhatsApp: +505 5750 2394</a></li><li>Rivas (sede principal): costado sureste de la policía, 1 cuadra al sur</li><li>Managua</li><li>Cárdenas</li></ul><div class="social" id="social"></div></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Trade Cargo. Nicaragua.</span><span>Tarifas y tiempos estimados, sujetos a cambio.</span></div>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" href="#" data-msg="Hola Trade Cargo, quiero información." aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+/* ===== CONFIGURACIÓN — cambiá estos valores ===== */
+const CONFIG = {
+  whatsapp: "50557502394",          // número con código de país, sin + ni espacios. Ej.: "50588887777"
+  tipoCambio: 36.30,     // C$ por US$1 (provisional)
+  minimoLb: 1,           // cobro mínimo en libras
+  precioCBM: 600,        // US$ por CBM (China marítimo)
+  redes: {               // pegá aquí los enlaces; las que queden vacías no se muestran
+    facebook: "https://www.facebook.com/TradecargoRivas",
+    instagram: "https://www.instagram.com/tradecargori/",
+    tiktok: "https://www.tiktok.com/@tradecargori"
+  }
+};
+const RATES = {
+  us:{air:{lb:7,time:"2 a 5 días hábiles"},sea:{lb:3,time:"15 a 25 días hábiles"}},
+  cn:{air:{lb:15,time:"15 días"},sea:{lb:6,time:"2 meses"}}
+};
+const ROUTE = {us:"Estados Unidos → Nicaragua",cn:"China → Nicaragua"};
+const MODE = {air:"Aéreo",sea:"Marítimo"};
+
+const $ = id => document.getElementById(id);
+const usd = n => "US$" + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const nio = n => "C$" + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const waUrl = msg => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+
+/* servicios */
+const ic = {
+  plane:'<path d="M42 22 26 18 18 4h-4l4 14-10 2-4-4H2l3 8-3 8h2l4-4 10 2-4 14h4l8-14 16-4a2 2 0 0 0 0-4z" fill="#0D2F5A"/>',
+  ship:'<path d="M6 30h32l-4 8H10z" fill="#0D2F5A"/><rect x="12" y="18" width="9" height="10" rx="1" fill="#FE5603"/><rect x="23" y="14" width="9" height="14" rx="1" fill="#FE5603"/><path d="M2 42c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2" stroke="#0D2F5A" stroke-width="2" fill="none"/>',
+  cart:'<path d="M4 6h6l5 22h20l5-16H13" stroke="#0D2F5A" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="18" cy="36" r="3" fill="#FE5603"/><circle cx="32" cy="36" r="3" fill="#FE5603"/>',
+  boxes:'<rect x="4" y="22" width="17" height="17" rx="2" fill="#FE5603"/><rect x="23" y="22" width="17" height="17" rx="2" fill="#0D2F5A"/><rect x="13" y="5" width="17" height="17" rx="2" fill="#0D2F5A"/>',
+  back:'<path d="M8 16h26l-7-7M36 28H10l7 7" stroke="#0D2F5A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="28" r="3" fill="#FE5603"/>',
+  chat:'<path d="M6 8h32v22H18l-8 7v-7H6z" fill="#0D2F5A"/><circle cx="15" cy="19" r="2.5" fill="#FE5603"/><circle cx="22" cy="19" r="2.5" fill="#FE5603"/><circle cx="29" cy="19" r="2.5" fill="#FE5603"/>'
+};
+const SVC = [
+  ["plane","Envíos desde Estados Unidos","Traemos tus compras desde tiendas de Estados Unidos hasta Nicaragua.","Aéreo y marítimo"],
+  ["ship","Envíos desde China","Traemos tu mercadería desde China, ideal para emprendedores y negocios.","Aéreo y marítimo"],
+  ["cart","Compramos por vos","Mandanos el enlace del producto, lo cotizamos y lo compramos por vos. Comprá sin tarjeta.","Sin tarjeta"],
+  ["boxes","Consolidación de carga","Juntamos tus paquetes para que manejarlos y pagarlos sea más fácil.","Ahorrás en el envío"],
+  ["back","Envíos a Estados Unidos","Enviamos documentos y algunos productos de Nicaragua a Estados Unidos. Consultá condiciones.","Consultá por WhatsApp"],
+  ["chat","Asesoría gratuita","Te ayudamos a elegir la mejor forma de traer tu compra.","Sin costo"]
+];
+$("svcGrid").innerHTML = SVC.map(s=>`<article class="svc"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><span class="tag">${s[3]}</span></article>`).join("");
+
+/* tarifas */
+$("rateBody").innerHTML = ["us","cn"].flatMap(o=>["air","sea"].map(m=>{
+  const r = RATES[o][m];
+  const extra = (o==="cn"&&m==="sea") ? `<span class="alt">o US$${CONFIG.precioCBM} por CBM</span>` : "";
+  return `<tr><td>${ROUTE[o]}</td><td><span class="mode">${MODE[m]}</span></td><td class="p">US$${r.lb}/lb${extra}</td><td>${r.time}</td></tr>`;
+})).join("");
+
+/* puntos */
+const PLACES = [["Rivas","Costado sureste de la policía, 1 cuadra al sur",true],["Managua","Punto de atención",false],["Cárdenas","Punto de atención",false]];
+const pin = '<svg class="pin" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2C11 2 6 7 6 14c0 9 12 20 12 20s12-11 12-20c0-7-5-12-12-12z" fill="#FE5603"/><circle cx="18" cy="14" r="5" fill="#fff"/></svg>';
+$("places").innerHTML = PLACES.map(p=>`<div class="place">${pin}<h3>${p[0]}${p[2]?'<span class="main-tag">Principal</span>':''}</h3><p>${p[1]}. Escribinos para coordinar tu retiro o tu entrega.</p><a class="wa-link" href="#" data-msg="Hola Trade Cargo, quiero información del punto de ${p[0]}.">Escribinos por WhatsApp →</a></div>`).join("");
+
+/* preguntas */
+const FAQ = [
+  ["¿Necesito tarjeta para comprar en Estados Unidos?","No. Vos nos mandás el enlace del producto y nosotros lo compramos por vos."],
+  ["¿Cómo me cobran el peso?","Se cobra por libra, con un mínimo de 1 lb por envío. Para carga marítima desde China también podemos cobrar por volumen (CBM)."],
+  ["¿Puedo juntar varios paquetes?","Sí. Con la consolidación de carga agrupamos tus paquetes para que manejarlos y pagarlos sea más fácil."],
+  ["¿Cuánto tarda mi paquete?","Desde Estados Unidos: aéreo de 2 a 5 días hábiles y marítimo de 15 a 25 días hábiles. Desde China: aéreo unos 15 días y marítimo unos 2 meses. Los tiempos se cuentan desde que tu producto llega a nuestro almacén."],
+  ["¿Cómo sé dónde está mi paquete?","Escribinos por WhatsApp y te damos el estado de tu envío al momento."],
+  ["¿El precio de la calculadora es el final?","Es un estimado. El cobro final se hace con el peso real que registramos al recibir tu paquete."]
+];
+$("faq").innerHTML = FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+/* calculadora */
+const st = {origin:"us",mode:"air",method:"lb"};
+let boxes = [{l:50,w:40,h:40,q:1}];
+function seg(id,key){
+  const el=$(id);
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;
+    el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));calc();});
+}
+seg("segOrigin","origin");seg("segMode","mode");seg("segMethod","method");
+function drawBoxes(){
+  $("boxes").innerHTML = boxes.map((b,i)=>`<div class="box" data-i="${i}">
+    <div><label for="bl${i}">Largo</label><input id="bl${i}" data-k="l" type="number" inputmode="decimal" min="0" value="${b.l}"></div>
+    <div><label for="bw${i}">Ancho</label><input id="bw${i}" data-k="w" type="number" inputmode="decimal" min="0" value="${b.w}"></div>
+    <div><label for="bh${i}">Alto</label><input id="bh${i}" data-k="h" type="number" inputmode="decimal" min="0" value="${b.h}"></div>
+    <div><label for="bq${i}">Cajas</label><input id="bq${i}" data-k="q" type="number" inputmode="numeric" min="1" value="${b.q}"></div>
+    <button type="button" aria-label="Quitar caja" ${boxes.length<2?"disabled":""}>✕</button></div>`).join("");
+}
+$("boxes").addEventListener("input",e=>{const r=e.target.closest(".box");if(!r)return;boxes[r.dataset.i][e.target.dataset.k]=parseFloat(e.target.value)||0;calc();});
+$("boxes").addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")return;boxes.splice(e.target.closest(".box").dataset.i,1);drawBoxes();calc();});
+$("addBox").addEventListener("click",()=>{boxes.push({l:0,w:0,h:0,q:1});drawBoxes();calc();});
+["weight","unit","cbmDirect"].forEach(id=>$(id).addEventListener("input",calc));
+$("unit").addEventListener("change",calc);
+
+function calc(){
+  const chinaSea = st.origin==="cn" && st.mode==="sea";
+  $("methodWrap").hidden = !chinaSea;
+  const byVol = chinaSea && st.method==="cbm";
+  $("weightWrap").hidden = byVol; $("volWrap").hidden = !byVol;
+  const r = RATES[st.origin][st.mode];
+  let total, qty, rate, msg;
+  if(byVol){
+    const direct = parseFloat($("cbmDirect").value);
+    const cbm = direct>0 ? direct : boxes.reduce((s,b)=>s+(b.l*b.w*b.h/1e6)*(b.q||0),0);
+    total = cbm*CONFIG.precioCBM; qty = cbm.toFixed(3)+" CBM"; rate = "US$"+CONFIG.precioCBM+" por CBM";
+    $("rQtyLabel").textContent = "Volumen a cobrar";
+    $("rNote").textContent = "Este es un estimado. El cobro final se hace con el volumen real que medimos al recibir tu carga.";
+    msg = `Hola Trade Cargo, quiero cotizar un envío marítimo desde China de ${qty} (estimado ${usd(total)}).`;
+  } else {
+    let w = parseFloat($("weight").value)||0;
+    if($("unit").value==="kg") w = w*2.20462;
+    const charged = w>0 ? Math.max(w,CONFIG.minimoLb) : 0;
+    total = charged*r.lb; qty = charged.toFixed(2)+" lb"; rate = "US$"+r.lb+"/lb";
+    $("rQtyLabel").textContent = "Libras a cobrar";
+    $("rNote").textContent = (w>0&&w<CONFIG.minimoLb?"Se aplica el cobro mínimo de 1 lb. ":"")+"Este es un estimado. El cobro final se hace con el peso real que registramos al recibir tu paquete.";
+    msg = `Hola Trade Cargo, quiero cotizar un envío ${MODE[st.mode].toLowerCase()} desde ${st.origin==="us"?"Estados Unidos":"China"} de ${qty} (estimado ${usd(total)}).`;
+  }
+  $("rUsd").textContent = usd(total);
+  $("rNio").textContent = "≈ " + nio(total*CONFIG.tipoCambio);
+  $("rQty").textContent = qty; $("rRate").textContent = rate; $("rTime").textContent = r.time;
+  $("calcWa").dataset.msg = msg; $("calcWa").href = waUrl(msg);
+}
+
+/* enlaces de WhatsApp y menú */
+document.querySelectorAll(".wa-link").forEach(a=>{if(a.dataset.msg)a.href=waUrl(a.dataset.msg);a.target="_blank";a.rel="noopener";});
+const mb=$("menuBtn"),ln=$("links");
+mb.addEventListener("click",()=>{const o=ln.classList.toggle("open");mb.setAttribute("aria-expanded",o);});
+ln.addEventListener("click",e=>{if(e.target.tagName==="A"){ln.classList.remove("open");mb.setAttribute("aria-expanded","false");}});
+const SOC={facebook:['Facebook','<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/>'],
+  instagram:['Instagram','<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.2-9.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2zM20 16.5a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5v-9A3.5 3.5 0 0 1 7.5 4h9A3.5 3.5 0 0 1 20 7.5z"/>'],
+  tiktok:['TikTok','<path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/>']};
+const socLinks=Object.entries(CONFIG.redes).filter(([k,u])=>u&&SOC[k]);
+const socEl=$("social");
+socLinks.forEach(([k,u])=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",SOC[k][0]);a.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor">'+SOC[k][1]+'</svg>';socEl.append(a);});
+$("yr").textContent = new Date().getFullYear();
+drawBoxes(); calc();
+}
+</script>
+</body>
+</html>
